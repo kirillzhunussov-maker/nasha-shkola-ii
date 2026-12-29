@@ -5,312 +5,440 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Наша школа ИИ: курс по нейросетям для детей 10–14 лет в Алматы</title>
 <meta name="description" content="Учим ребёнка проверять нейросеть, а не списывать. 3 занятия, дети 10–14 лет, группа до 8 человек, Алматы.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=Literata:wght@600;800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FAF7F0'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%230F6B52'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=Literata:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FAF7F0;--surface:#FFF;--ink:#1F2421;--muted:#55605A;--line:#DDD6C8;--accent:#0F6B52;--hover:#0B5441;--press:#083F31;--mark:#FFE27A;--on-dark:#B9C2BC;--accent-dark:#7FD1B5;
---head:'Literata',Georgia,serif;--body:'Golos Text','Segoe UI',Arial,sans-serif}
-*{box-sizing:border-box}
+/* Только превью, в Тильду не идёт */
+body{margin:0;background:#FAF7F0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 32px}
-section{padding:64px 0;border-top:1px solid var(--line)}
-h1,h2,h3{font-family:var(--head);line-height:1.3;margin:0 0 16px;text-wrap:balance}
-h1{font-size:40px;font-weight:800}
-h2{font-size:29px;font-weight:800;max-width:720px}
-h3{font-size:20px;font-weight:600;margin-bottom:8px}
-p{margin:0 0 16px;max-width:720px}
-mark{background:var(--mark);color:inherit;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.lead{font-size:20px;line-height:1.45}
-.small{font-size:14px;line-height:1.45;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;border:2px solid var(--accent);border-radius:6px;background:var(--accent);color:#fff;font:600 16px/1.3 var(--body);text-decoration:none;text-align:center;cursor:pointer}
-.btn:hover{background:var(--hover);border-color:var(--hover)}
-.btn:active{background:var(--press);border-color:var(--press)}
-.btn.second{background:transparent;color:var(--accent)}
-.btn.second:hover{background:var(--surface)}
-.row{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
-.brand{display:flex;align-items:center;gap:.5em;font:800 18px/1.3 var(--head)}
-.brand i{width:.9em;height:.9em;border-radius:50%;background:var(--accent)}
-.brand span{font:400 14px var(--body);color:var(--muted)}
-
-.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
-.facts li{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:4px 12px;font-size:14px}
-/* тетрадный лист: линейки и поле */
-.sheet{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 24px 16px 56px;position:relative}
-.sheet::before{content:"";position:absolute;top:0;bottom:0;left:40px;border-left:2px solid var(--accent);opacity:.35}
-.sheet figcaption{font-size:14px;color:var(--muted);padding:16px 0}
-.sheet blockquote{margin:0;font-size:19px;line-height:2}
-.sheet blockquote span{box-shadow:0 1px 0 var(--line);box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.sheet .task{border-top:1px solid var(--line);margin:24px 0 0;padding-top:16px;font:600 17px/1.45 var(--head)}
-
-.cards{display:grid;gap:16px;margin:32px 0}
-.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px}
-.card p{margin:0}
-.steps{counter-reset:s}
-.steps .card::before{counter-increment:s;content:counter(s);display:block;font:800 29px/1 var(--head);color:var(--accent);margin-bottom:16px}
-
-.dark{background:var(--ink);color:var(--bg);border:0}
-.dark .wrap>p{color:var(--on-dark)}
-.dark .card{background:transparent;border-color:var(--muted)}
-.dark .card h3{color:var(--accent-dark)}
-.dark .btn{background:var(--accent-dark);border-color:var(--accent-dark);color:var(--ink)}
-.dark :focus-visible{outline-color:var(--accent-dark)}
-
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
-.author{font:600 20px/1.3 var(--head);border-left:3px solid var(--accent);padding-left:16px;align-self:start}
-
-.price{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;margin:32px 0 16px}
-.tag{background:var(--accent);color:#fff;border-radius:4px;padding:24px 32px;text-align:center;font-weight:600}
-.tag b{display:block;font:800 40px/1.2 var(--body);white-space:nowrap}
-
-details{border-top:1px solid var(--line);max-width:720px}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;padding:16px 32px 16px 0;font:600 18px/1.4 var(--head);list-style:none;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:14px;font:400 24px var(--body);color:var(--accent)}
-details[open] summary::after{content:"−"}
-
-footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--muted)}
-footer a{color:var(--accent)}
-
-dialog{width:min(520px,calc(100% - 32px));max-height:calc(100vh - 32px);border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);padding:24px}
-dialog::backdrop{background:rgba(31,36,33,.7)}
-dialog h2{font-size:22px;padding-right:40px}
-.close{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:28px;color:var(--muted);cursor:pointer}
-label{display:block;margin:0 0 16px;font-weight:600}
-input[type=text],input[type=tel],select{display:block;width:100%;margin-top:8px;height:48px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);font:400 17px var(--body)}
-.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14px}
-.check input{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
-fieldset{border:0;margin:0;padding:0}
-legend{font:600 20px/1.3 var(--head);padding:0;margin-bottom:16px}
-.opt{display:flex;gap:12px;align-items:center;font-weight:400;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px 16px;margin-bottom:8px;cursor:pointer}
-.opt:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.opt input{accent-color:var(--accent);width:18px;height:18px;margin:0}
-[hidden]{display:none!important}
-.error{color:#A32626;font-size:14px}
-
-@media (max-width:820px){
-  .wrap{padding:0 20px}
-  section{padding:48px 0}
-  h1{font-size:32px}h2{font-size:25px}
-  .hero,.split,.c3,.c2,.price{grid-template-columns:minmax(0,1fr)}
-  .hero,.split{gap:24px}
-  .tag{justify-self:start}
-  .row .btn{width:100%}
-}
+/* @base — общий слой */
+.ns,.ns *{box-sizing:border-box}
+.ns button{font:inherit}
+.ns{--ink:#1F2421;--bg:#FAF7F0;--surface:#FFFFFF;--muted:#55605A;--line:#DDD6C8;--accent:#0F6B52;--hover:#0B5441;--press:#083F31;--mark:#FFE27A;--pen:#A32626;
+--f-head:'Literata',Georgia,serif;--f-body:'Golos Text','Segoe UI',Arial,sans-serif;
+position:relative;font-family:var(--f-body);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow:clip}
+.ns :where(img,svg){display:block;max-width:100%}
+.ns :where(h2,h3,p,ul,ol,figure,blockquote){margin:0;padding:0}
+.ns :where(ul,ol){list-style:none}
+.ns :where(a){color:inherit;text-decoration:none}
+.ns :where(p,li){text-wrap:pretty}
+.ns-w{max-width:1104px;margin:0 auto;padding:0 32px}
+.ns-pad{padding-top:96px;padding-bottom:96px}
+.ns-h2{font:800 clamp(28px,3.4vw,42px)/1.25 var(--f-head);max-width:760px;text-wrap:balance}
+.ns-h3{font:600 20px/1.3 var(--f-head)}
+.ns-lead{font-size:20px;line-height:1.5;max-width:720px;margin-top:16px}
+.ns-txt{max-width:720px;color:var(--soft,#55605A)}
+.ns-mark{background:var(--mark);color:#1F2421;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ns-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.ns-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 28px;border:2px solid var(--btn,#0F6B52);border-radius:6px;background:var(--btn,#0F6B52);color:var(--btn-ink,#FFFFFF);font:600 16px/1.3 var(--f-body);text-align:center;cursor:pointer;transition:background .2s,border-color .2s}
+.ns-btn:hover{background:var(--btn-hover,#0B5441);border-color:var(--btn-hover,#0B5441);color:var(--btn-ink,#FFFFFF)}
+.ns-btn:active{background:var(--press);border-color:var(--press);color:#FFFFFF}
+.ns-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 28px;border:2px solid var(--ghost,#0F6B52);border-radius:6px;background:transparent;color:var(--ghost,#0F6B52);font:600 16px/1.3 var(--f-body);text-align:center;cursor:pointer}
+.ns-ghost:hover{background:var(--ghost,#0F6B52);color:var(--ghost-ink,#FFFFFF)}
+.ns-card{background:var(--card,#FFFFFF);border:1px solid var(--rule,#DDD6C8);border-radius:4px;padding:24px}
+.ns-dark{--soft:#B9C2BC;--card:transparent;--rule:#55605A;--btn:#7FD1B5;--btn-hover:#A4E0CC;--btn-ink:#1F2421}
+.ns :focus-visible{outline:3px solid #0F6B52;outline-offset:2px}
+.ns-rv{transition:opacity .6s ease,transform .6s ease}
+.ns-rv.ns-hide{opacity:0;transform:translateY(20px)}
+@media (max-width:860px){.ns-w{padding:0 20px}.ns-pad{padding-top:64px;padding-bottom:64px}.ns-row>a{width:100%}}
+@media (prefers-reduced-motion:reduce){.ns *{animation:none!important;transition:none!important}.ns-rv.ns-hide{opacity:1;transform:none}}
 </style>
+<script>
+/* @helper */
+window.__ns=window.__ns||(function(){
+var tiho=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function run(fn){var s=document.currentScript,R=s;while(R&&R.tagName!=='SECTION')R=R.previousElementSibling;if(!R)return;
+var q=function(x){return R.querySelector(x)},qa=function(x){return Array.prototype.slice.call(R.querySelectorAll(x))};
+try{fn(R,q,qa,tiho)}catch(e){if(window.console)console.error(e)}}
+function poyavlenie(){if(tiho||!('IntersectionObserver' in window))return;
+var els=document.querySelectorAll('.ns-rv:not([data-rv])');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('ns-hide');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(e){e.setAttribute('data-rv','1');var r=e.getBoundingClientRect();if(r.top>innerHeight){e.classList.add('ns-hide');io.observe(e)}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poyavlenie);else setTimeout(poyavlenie,0);
+return {run:run,tiho:tiho};
+})();
+</script>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <div class="brand"><i></i>Наша школа ИИ <span>Алматы, очно</span></div>
-    <a class="btn second" data-wa="Здравствуйте. Хочу узнать про курс." href="https://wa.me/77009370690" target="_blank" rel="noopener">Написать в WhatsApp</a>
-  </div>
-</header>
+<!-- @blk 01 Шапка | skvoznoy -->
+<section class="ns ns-hdr" id="top">
+<style>
+.ns-hdr{border-bottom:1px solid #DDD6C8}
+.ns-hdr-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.ns-hdr-brand{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;font:800 19px/1.3 var(--f-head)}
+.ns-hdr-dot{width:17px;height:17px;border-radius:50%;background:#0F6B52}
+.ns-hdr-city{font:400 14px var(--f-body);color:#55605A}
+.ns-hdr-wa{flex:none;min-height:48px;padding:8px 20px}
+@media (max-width:560px){.ns-hdr-in{gap:8px}.ns-hdr-city{flex-basis:100%;padding-left:25px}.ns-hdr-sep{display:none}.ns-hdr-brand{font-size:15px}.ns-hdr-wa{padding:6px 8px;font-size:13px;white-space:nowrap}}
+</style>
+  <header class="ns-w ns-hdr-in">
+    <p class="ns-hdr-brand"><span class="ns-hdr-dot" aria-hidden="true"></span>Наша школа ИИ <span class="ns-hdr-city"><span class="ns-hdr-sep">·</span> Алматы, очно</span></p>
+    <a class="ns-ghost ns-hdr-wa" href="https://wa.me/77009370690?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D0%BA%D1%83%D1%80%D1%81." target="_blank" rel="noopener">Написать в WhatsApp</a>
+  </header>
+</section>
 
-<main>
-<section>
-  <div class="wrap hero">
+<!-- @blk 02 Обложка -->
+<section class="ns ns-hero" id="hero">
+<style>
+.ns-hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:72px;padding-bottom:80px}
+.ns-hero-tag{display:inline-block;border:1px solid #DDD6C8;background:#FFFFFF;border-radius:4px;padding:4px 12px;font-size:14px;margin-bottom:24px}
+.ns-hero-h{font:800 clamp(32px,4.4vw,52px)/1.32 var(--f-head);text-wrap:balance}
+.ns-hero-note{font-size:14px;color:#55605A;margin-top:12px}
+.ns-hero-sheet{background:#FFFFFF;border:1px solid #DDD6C8;border-radius:4px;padding:0 24px 24px 56px;position:relative;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,#EEE9DD 39px,#EEE9DD 40px)}
+.ns-hero-sheet::before{content:"";position:absolute;top:0;bottom:0;left:38px;border-left:2px solid #0F6B52;opacity:.35}
+.ns-hero-cap{font-size:14px;line-height:40px;color:#55605A}
+.ns-hero-quote{font-size:19px;line-height:40px}
+.ns-hero-s{cursor:pointer;border-radius:2px;text-decoration:underline wavy transparent 2px;text-underline-offset:6px}
+.ns-hero-s:hover{text-decoration-color:#DDD6C8}
+.ns-hero-s[aria-pressed="true"]{text-decoration-color:#A32626}
+.ns-hero-ring{position:relative;white-space:nowrap}
+.ns-hero-ring svg{position:absolute;left:-8px;top:-7px;width:calc(100% + 16px);height:calc(100% + 14px);max-width:none;pointer-events:none}
+.ns-hero-task{margin-top:40px;font:600 18px/40px var(--f-head);border-top:2px solid #1F2421}
+@media (max-width:860px){.ns-hero-in{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:32px;padding-bottom:56px}.ns-hero-tag{margin-bottom:16px}.ns-hero-go{width:100%}.ns-hero-ring{white-space:normal;text-decoration:underline wavy #A32626 2px;text-underline-offset:6px}.ns-hero-ring svg{display:none}}
+@media (max-width:860px) and (max-height:760px){.ns-hero-in{padding-top:20px}.ns-hero-h{font-size:28px}.ns-hero-tag{margin-bottom:12px}}
+</style>
+  <div class="ns-w ns-hero-in">
     <div>
-      <ul class="facts"><li>Алматы</li><li>очно</li><li>группа до 8&nbsp;детей</li></ul>
-      <h1>Учим ребёнка <mark>проверять нейросеть,</mark> а&nbsp;не списывать: 3&nbsp;занятия</h1>
-      <p class="lead">Дети 10–14&nbsp;лет делают свой проект вместе с ИИ. Оставьте телефон, и мы пришлём задание «Поймай ошибку» на 10&nbsp;минут.</p>
-      <p class="small">Заявка ни к чему не обязывает.</p>
-      <div class="row"><button class="btn" data-open="lead">Получить задание</button></div>
+      <p class="ns-hero-tag">Алматы · очно · группа до 8 детей</p>
+      <h2 class="ns-hero-h">Учим ребёнка <span class="ns-mark">проверять нейросеть,</span> а не списывать: 3 занятия</h2>
+      <p class="ns-lead">Дети 10⁠–⁠14 лет делают свой проект вместе с ИИ. Оставьте телефон, и мы пришлём задание «Поймай ошибку» на 10 минут.</p>
+      <div class="ns-row"><a class="ns-btn ns-hero-go" href="#popup:zayavka">Получить задание</a></div>
+      <p class="ns-hero-note">Заявка ни к чему не обязывает.</p>
     </div>
-    <figure class="sheet">
-      <figcaption>Фрагмент задания «Поймай ошибку»</figcaption>
-      <blockquote><span>Паук — это насекомое, у него шесть ног. Многие пауки плетут паутину, чтобы ловить добычу. Солнце вращается вокруг Земли, поэтому прохладным сырым утром паутину хорошо видно.</span></blockquote>
-      <p class="task">Подчеркни всё, чему не веришь</p>
+    <figure class="ns-hero-sheet">
+      <figcaption class="ns-hero-cap">Фрагмент задания «Поймай ошибку»</figcaption>
+      <blockquote class="ns-hero-quote"><span class="ns-hero-s" role="button" tabindex="0" aria-pressed="false">Паук — это насекомое, у него шесть ног.</span> <span class="ns-hero-s" role="button" tabindex="0" aria-pressed="false">Многие пауки плетут паутину, чтобы ловить добычу.</span> <span class="ns-hero-ring">Солнце вращается вокруг Земли,<svg viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true"><path d="M28 9C90 1 235 0 281 13c26 10 11 27-42 32C170 52 52 50 17 37-9 26 14 9 72 6" fill="none" stroke="#A32626" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></span> <span class="ns-hero-s" role="button" tabindex="0" aria-pressed="false">поэтому прохладным сырым утром паутину хорошо видно.</span></blockquote>
+      <p class="ns-hero-task">Подчеркни всё, чему не веришь</p>
     </figure>
   </div>
 </section>
+<script>__ns.run(function(R,q,qa){qa('.ns-hero-s').forEach(function(s){function t(){s.setAttribute('aria-pressed',s.getAttribute('aria-pressed')==='true'?'false':'true')}s.addEventListener('click',t);s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})})})</script>
 
-<section>
-  <div class="wrap">
-    <h2>Как дети занимаются с нейросетью: час тема, час свой проект</h2>
-    <div class="cards c3 steps">
-      <div class="card"><h3>Разбираем тему</h3><p>Первый час идём по нашему учебнику и объясняем всё с нуля, чтобы ребёнок успевал понять каждый шаг.</p></div>
-      <div class="card"><h3>Делает своё</h3><p>Второй час ребёнок собирает свой проект, преподаватель рядом.</p></div>
-      <div class="card"><h3>Проверяет ответ</h3><p>Нейросеть иногда уверенно говорит неправду, поэтому ребёнок сам ищет ошибку и доказывает, что это именно ошибка.</p></div>
-    </div>
+<!-- @blk 03 Как проходит занятие -->
+<section class="ns ns-how" id="how">
+<style>
+.ns-how{background:#FFFFFF}
+.ns-how-bar{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;border:2px solid #0F6B52;border-radius:4px;font-weight:600;text-align:center}
+.ns-how-bar span{padding:12px 8px}
+.ns-how-bar span+span{background:#0F6B52;color:#FFFFFF}
+.ns-how-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.ns-how-n{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:2px solid #0F6B52;border-radius:50%;color:#0F6B52;font:800 18px var(--f-head);margin-bottom:16px}
+.ns-how-t{margin-top:8px}
+.ns-how-key{border:2px solid #1F2421}
+@media (max-width:860px){.ns-how-list{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="ns-w ns-pad">
+    <h2 class="ns-h2">Как дети занимаются с нейросетью: час тема, час свой проект</h2>
+    <div class="ns-how-bar" aria-hidden="true"><span>1-й час · тема</span><span>2-й час · свой проект</span></div>
+    <ol class="ns-how-list">
+      <li class="ns-card ns-rv"><span class="ns-how-n">1</span><h3 class="ns-h3">Разбираем тему</h3><p class="ns-how-t">Первый час идём по нашему учебнику и объясняем всё с нуля, чтобы ребёнок успевал понять каждый шаг.</p></li>
+      <li class="ns-card ns-rv"><span class="ns-how-n">2</span><h3 class="ns-h3">Делает своё</h3><p class="ns-how-t">Второй час ребёнок собирает свой проект, преподаватель рядом.</p></li>
+      <li class="ns-card ns-how-key ns-rv"><span class="ns-how-n">3</span><h3 class="ns-h3">Проверяет ответ</h3><p class="ns-how-t">Нейросеть иногда уверенно говорит неправду, поэтому ребёнок сам ищет ошибку и доказывает, что это именно ошибка.</p></li>
+    </ol>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>Курс «Свой проект с ИИ» для детей: что ребёнок сделает</h2>
-    <p>3&nbsp;занятия по 2&nbsp;часа. Проект ребёнок выбирает сам.</p>
-    <div class="cards c3">
-      <div class="card"><h3>Репетитор по предмету</h3><p>Помощник по школьному предмету, ответы которого ребёнок проверяет.</p></div>
-      <div class="card"><h3>Викторина</h3><p>Свои вопросы и ответы, которые надо перепроверить, прежде чем показать другим.</p></div>
-      <div class="card"><h3>Мини-книжка</h3><p>Своя история или рассказ по теме, где нейросеть помогает, а решает ребёнок.</p></div>
-    </div>
-    <p>На последнем занятии ребёнок показывает Вам проект и объясняет, что сделал сам, а где помогла нейросеть. Занятия идут на русском языке.</p>
+<!-- @blk 04 Что получит ребёнок -->
+<section class="ns ns-course" id="course">
+<style>
+.ns-course-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.ns-course-card{padding:0;overflow:hidden}
+.ns-course-pic{aspect-ratio:3/2;overflow:hidden;border-bottom:1px solid #DDD6C8;background:#F3EFE4}
+.ns-course-pic svg{width:100%;height:100%}
+.ns-course-body{padding:24px}
+.ns-course-t{margin-top:8px}
+.ns-course-after{margin-top:32px}
+@media (max-width:860px){.ns-course-list{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="ns-w ns-pad">
+    <h2 class="ns-h2">Курс «Свой проект с ИИ» для детей: что ребёнок сделает</h2>
+    <p class="ns-lead">3 занятия по 2 часа. Проект ребёнок выбирает сам.</p>
+    <ul class="ns-course-list">
+      <li class="ns-card ns-course-card ns-rv">
+        <div class="ns-course-pic"><svg viewBox="0 0 300 200" aria-hidden="true"><rect x="30" y="24" width="240" height="152" rx="8" fill="#fff" stroke="#1F2421" stroke-width="2"/><rect x="48" y="44" width="130" height="34" rx="8" fill="#F3EFE4"/><path d="M60 56h100M60 66h70" stroke="#55605A" stroke-width="3"/><rect x="112" y="90" width="140" height="34" rx="8" fill="#0F6B52"/><path d="M124 102h112M124 112h76" stroke="#fff" stroke-width="3"/><circle cx="62" cy="148" r="14" fill="#FFE27A"/><path d="M55 148l5 5 9-10" fill="none" stroke="#1F2421" stroke-width="3"/><path d="M86 148h110" stroke="#DDD6C8" stroke-width="8" stroke-linecap="round"/></svg></div>
+        <div class="ns-course-body"><h3 class="ns-h3">Репетитор по предмету</h3><p class="ns-course-t">Помощник по школьному предмету, ответы которого ребёнок проверяет.</p></div>
+      </li>
+      <li class="ns-card ns-course-card ns-rv">
+        <div class="ns-course-pic"><svg viewBox="0 0 300 200" aria-hidden="true"><rect x="30" y="24" width="240" height="152" rx="8" fill="#fff" stroke="#1F2421" stroke-width="2"/><path d="M52 52h150" stroke="#1F2421" stroke-width="6" stroke-linecap="round"/><g fill="none" stroke="#DDD6C8" stroke-width="2"><rect x="52" y="70" width="196" height="26" rx="6"/><rect x="52" y="104" width="196" height="26" rx="6"/><rect x="52" y="138" width="196" height="26" rx="6"/></g><path d="M70 83h90M70 117h120M70 151h70" stroke="#55605A" stroke-width="3"/><ellipse cx="135" cy="117" rx="98" ry="22" fill="none" stroke="#A32626" stroke-width="3"/><text x="240" y="66" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#A32626">?</text></svg></div>
+        <div class="ns-course-body"><h3 class="ns-h3">Викторина</h3><p class="ns-course-t">Свои вопросы и ответы, которые надо перепроверить, прежде чем показать другим.</p></div>
+      </li>
+      <li class="ns-card ns-course-card ns-rv">
+        <div class="ns-course-pic"><svg viewBox="0 0 300 200" aria-hidden="true"><path d="M150 46C118 28 70 30 40 42v120c30-12 78-14 110 4 32-18 80-16 110-4V42c-30-12-78-14-110 4z" fill="#fff" stroke="#1F2421" stroke-width="2"/><path d="M150 46v120" stroke="#1F2421" stroke-width="2"/><path d="M60 68q35-9 70 2M60 90q35-9 70 2M60 112q35-9 70 2M60 134q20-5 40-1" fill="none" stroke="#55605A" stroke-width="3"/><circle cx="205" cy="92" r="22" fill="#FFE27A"/><path d="M170 146l28-36 20 24 12-12 20 24z" fill="#0F6B52"/></svg></div>
+        <div class="ns-course-body"><h3 class="ns-h3">Мини-книжка</h3><p class="ns-course-t">Своя история или рассказ по теме, где нейросеть помогает, а решает ребёнок.</p></div>
+      </li>
+    </ul>
+    <p class="ns-txt ns-course-after">На последнем занятии ребёнок показывает Вам проект и объясняет, что сделал сам, а где помогла нейросеть. Занятия идут на русском языке.</p>
   </div>
 </section>
 
-<section class="dark">
-  <div class="wrap">
-    <h2>Почему дети у нас не отдают нейросети свою голову</h2>
-    <p>Мы не из тех, кто учит сдавать готовые ответы, а учим ребёнка думать самому и проверять то, что сказала нейросеть.</p>
-    <div class="cards c2">
-      <div class="card"><h3>Ищем неправду</h3><p>Проверка ответа входит в занятие отдельным заданием, а не советом на словах.</p></div>
-      <div class="card"><h3>Объясняет сам</h3><p>На показе ребёнок своими словами рассказывает, как сделан проект.</p></div>
-      <div class="card"><h3>До 8&nbsp;детей</h3><p>Преподаватель один, поэтому группу держим небольшой, чтобы дойти до каждого.</p></div>
-      <div class="card"><h3>Свой учебник</h3><p>Есть на русском и на казахском. Текст и видео курса можно посмотреть онлайн до оплаты.</p></div>
-    </div>
-    <p>Посмотрите, как это выглядит на деле: задание занимает 10&nbsp;минут, и его удобно пройти вместе с ребёнком.</p>
-    <div class="row"><button class="btn" data-open="lead">Попробовать с ребёнком</button></div>
+<!-- @blk 05 Почему у нас -->
+<section class="ns ns-why ns-dark" id="why">
+<style>
+.ns-why{background:#1F2421;color:#FAF7F0}
+.ns-why-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:40px 0 32px}
+.ns-why-card{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}
+.ns-why-card svg{width:40px;height:40px;fill:none;stroke:#7FD1B5;stroke-width:2}
+.ns-why-h{color:#7FD1B5}
+.ns-why-t{margin-top:8px}
+@media (max-width:860px){.ns-why-list{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="ns-w ns-pad">
+    <h2 class="ns-h2">Почему дети у нас не отдают нейросети свою голову</h2>
+    <p class="ns-lead">Мы не из тех, кто учит сдавать готовые ответы, а учим ребёнка думать самому и проверять то, что сказала нейросеть.</p>
+    <ul class="ns-why-list">
+      <li class="ns-card ns-why-card ns-rv"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="11"/><path d="M25 25l10 10M13 13l8 8M21 13l-8 8"/></svg><div><h3 class="ns-h3 ns-why-h">Ищем неправду</h3><p class="ns-why-t">Проверка ответа входит в занятие отдельным заданием, а не советом на словах.</p></div></li>
+      <li class="ns-card ns-why-card ns-rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 7h30v21H18l-9 7v-7H5zM12 14h16M12 21h10"/></svg><div><h3 class="ns-h3 ns-why-h">Объясняет сам</h3><p class="ns-why-t">На показе ребёнок своими словами рассказывает, как сделан проект.</p></div></li>
+      <li class="ns-card ns-why-card ns-rv"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="8" cy="12" r="4"/><circle cx="20" cy="12" r="4"/><circle cx="32" cy="12" r="4"/><circle cx="8" cy="28" r="4"/><circle cx="20" cy="28" r="4"/><circle cx="32" cy="28" r="4"/></svg><div><h3 class="ns-h3 ns-why-h">До 8 детей</h3><p class="ns-why-t">Преподаватель один, поэтому группу держим небольшой, чтобы дойти до каждого.</p></div></li>
+      <li class="ns-card ns-why-card ns-rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 9c-4-3-10-3-16-1v24c6-2 12-2 16 1 4-3 10-3 16-1V8c-6-2-12-2-16 1zM20 9v24"/></svg><div><h3 class="ns-h3 ns-why-h">Свой учебник</h3><p class="ns-why-t">Есть на русском и на казахском. Текст и видео курса можно посмотреть онлайн до оплаты.</p></div></li>
+    </ul>
+    <p class="ns-txt">Посмотрите, как это выглядит на деле: задание занимает 10 минут, и его удобно пройти вместе с ребёнком.</p>
+    <div class="ns-row"><a class="ns-btn" href="#popup:zayavka">Попробовать с ребёнком</a></div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>Кто учит детей работать с нейросетью</h2>
-    <div class="split">
-      <p class="author">Кирилл Жунусов, автор курса</p>
+<!-- @blk 06 Кто преподаёт -->
+<section class="ns ns-exp" id="teacher">
+<style>
+.ns-exp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:56px;margin-top:40px;align-items:start}
+.ns-exp-book{background:#0F6B52;color:#FFFFFF;border-radius:4px;border-left:14px solid #083F31;padding:32px 24px;aspect-ratio:3/4;max-width:280px;display:flex;flex-direction:column;justify-content:space-between}
+.ns-exp-title{font:800 22px/1.35 var(--f-head)}
+.ns-exp-name{font:600 22px/1.3 var(--f-head);border-left:3px solid #0F6B52;padding-left:16px;margin-bottom:24px}
+.ns-exp-t{font-size:19px;margin-bottom:16px;max-width:640px}
+@media (max-width:860px){.ns-exp-grid{grid-template-columns:minmax(0,1fr);gap:32px}.ns-exp-book{order:2;max-width:250px;padding:24px 16px}.ns-exp-title{font-size:18px}}
+</style>
+  <div class="ns-w ns-pad">
+    <h2 class="ns-h2">Кто учит детей работать с нейросетью</h2>
+    <div class="ns-exp-grid">
+      <div class="ns-exp-book ns-rv" aria-hidden="true"><p class="ns-exp-title">Искусственный интеллект для умных людей</p><p>Кирилл Жунусов</p></div>
       <div>
-        <p>Я веду занятия сам. У меня степень MBA, и я написал книгу «Искусственный интеллект для умных людей». Книга для взрослых, а с детьми мы занимаемся по отдельному учебнику.</p>
-        <p>Школа у нас новая, и это наши первые наборы, поэтому мы заранее показываем задание и учебник, чтобы Вы решали по делу.</p>
+        <p class="ns-exp-name">Кирилл Жунусов, автор курса</p>
+        <p class="ns-exp-t">Я веду занятия сам. У меня степень MBA, и я написал книгу «Искусственный интеллект для умных людей». Книга для взрослых, а с детьми мы занимаемся по отдельному учебнику.</p>
+        <p class="ns-exp-t">Школа у нас новая, и это наши первые наборы, поэтому мы заранее показываем задание и учебник, чтобы Вы решали по делу.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>Подойдёт ли курс по нейросетям Вашему ребёнку</h2>
-    <p>Ответьте на 5&nbsp;коротких вопросов. Мы напишем, подходит ли курс, и пришлём задание.</p>
-    <div class="row"><button class="btn second" data-open="quiz">Ответить на 5 вопросов</button></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Сколько стоит курс по нейросетям для детей</h2>
-    <div class="price">
-      <div class="tag"><b>18&nbsp;000&nbsp;₸</b>за весь курс</div>
-      <p>3&nbsp;занятия по 2&nbsp;часа, всего 6&nbsp;часов. Тема по учебнику, свой проект и показ родителям.</p>
-    </div>
-    <p>Доплат за занятия нет. Если группа не наберётся, вернём всю оплату.</p>
-    <div class="row"><button class="btn" data-open="lead">Узнать о наборе</button></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Что с деньгами, если группа детей не соберётся</h2>
-    <div class="cards c2">
-      <div class="card"><h3>Меньше 4&nbsp;детей</h3><p>Группу не открываем и возвращаем всю оплату.</p></div>
-      <div class="card"><h3>Остальные случаи</h3><p>Действуют правила возврата центра, где Вы платите. Уточните их до оплаты.</p></div>
+<!-- @blk 07 Подбор занятия -->
+<section class="ns ns-quiz" id="quiz">
+<style>
+.ns-quiz{background:#FFFFFF}
+.ns-quiz-box{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:40px;align-items:center;border:2px solid #1F2421;border-radius:4px;padding:48px}
+.ns-quiz-ico{width:200px;height:200px}
+@media (max-width:860px){.ns-quiz-box{grid-template-columns:minmax(0,1fr);padding:24px}.ns-quiz-ico{display:none}}
+</style>
+  <div class="ns-w ns-pad">
+    <div class="ns-quiz-box">
+      <div>
+        <h2 class="ns-h2">Подойдёт ли курс по нейросетям Вашему ребёнку</h2>
+        <p class="ns-lead">Ответьте на 5 коротких вопросов. Мы напишем, подходит ли курс, и пришлём задание.</p>
+        <div class="ns-row"><a class="ns-ghost" href="#popup:kviz">Ответить на 5 вопросов</a></div>
+      </div>
+      <svg class="ns-quiz-ico" viewBox="0 0 200 200" aria-hidden="true"><rect x="34" y="22" width="132" height="164" rx="6" fill="#FAF7F0" stroke="#1F2421" stroke-width="2"/><rect x="70" y="10" width="60" height="24" rx="4" fill="#0F6B52"/><path d="M58 68l7 7 12-14M58 108l7 7 12-14" fill="none" stroke="#0F6B52" stroke-width="5"/><path d="M92 70h52M92 110h52M92 150h38" stroke="#55605A" stroke-width="5" stroke-linecap="round"/><circle cx="67" cy="150" r="10" fill="#FFE27A" stroke="#1F2421" stroke-width="2"/></svg>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>Вопросы родителей о нейросетях для детей</h2>
-    <details><summary>Не вредит ли нейросеть ребёнку?</summary><p>Если ребёнок думает сам, искусственный интеллект ему помогает. Именно поэтому мы учим не верить на слово и проверять.</p></details>
-    <details><summary>Перестанет ли ребёнок списывать с нейросети?</summary><p>Навсегда обещать не можем. Мы учим проверять ответ и объяснять его своими словами, а дома эту привычку поддерживаете Вы.</p></details>
-    <details><summary>Справится ли ребёнок, который не пробовал нейросети?</summary><p>Да, начинаем с нуля.</p></details>
-    <details><summary>Чему ребёнок успеет научиться за 3&nbsp;занятия с нейросетью?</summary><p>Профессию за это время не получить. Это первый опыт и один свой проект.</p></details>
-    <details><summary>Нужен ли ребёнку свой аккаунт в нейросети?</summary><p>Нет. Дети работают только вместе с преподавателем, через его аккаунт.</p></details>
-    <!-- Вернуть, когда будет ответ: «Нужен ли ребёнку свой ноутбук?», «Что будет, если занятие с детьми отменят?» -->
-    <details><summary>Где проходят занятия для детей?</summary><p>Очно в Алматы, в детском учебном центре. Центр, адрес и время назовём до оплаты.</p></details>
+<!-- @blk 08 Цена -->
+<section class="ns ns-price" id="price">
+<style>
+.ns-price-box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center;margin-top:40px}
+.ns-price-tag{background:#0F6B52;color:#FFFFFF;border-radius:4px;padding:40px 48px;text-align:center;font-weight:600}
+.ns-price-sum{font:800 clamp(40px,6vw,64px)/1.15 var(--f-body);white-space:nowrap}
+.ns-price-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:24px;max-width:480px}
+.ns-price-day{background:#FFFFFF;border:1px solid #DDD6C8;border-top:6px solid #0F6B52;border-radius:4px;padding:12px;text-align:center;font-size:14px}
+.ns-price-after{margin-top:32px}
+@media (max-width:860px){.ns-price-box{grid-template-columns:minmax(0,1fr);gap:24px}.ns-price-tag{padding:32px 16px}}
+</style>
+  <div class="ns-w ns-pad">
+    <h2 class="ns-h2">Сколько стоит курс по нейросетям для детей</h2>
+    <div class="ns-price-box">
+      <h3 class="ns-price-tag"><span class="ns-price-sum">18 000 ₸</span><br>за весь курс</h3>
+      <div>
+        <ul class="ns-price-days" aria-hidden="true"><li class="ns-price-day">Занятие 1<br><b>2 часа</b></li><li class="ns-price-day">Занятие 2<br><b>2 часа</b></li><li class="ns-price-day">Занятие 3<br><b>2 часа</b></li></ul>
+        <p class="ns-lead">3 занятия по 2 часа, всего 6 часов. Тема по учебнику, свой проект и показ родителям.</p>
+      </div>
+    </div>
+    <p class="ns-txt ns-price-after">Доплат за занятия нет. Если группа не наберётся, вернём всю оплату.</p>
+    <div class="ns-row"><a class="ns-btn" href="#popup:zayavka">Узнать о наборе</a></div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>Проверьте вместе с ребёнком, заметит ли он ошибку нейросети</h2>
-    <p>Оставьте телефон. Пришлём задание на 10&nbsp;минут и напишем, когда откроется набор. Мест в группе не больше восьми.</p>
-    <div class="row">
-      <button class="btn" data-open="lead">Получить задание</button>
-      <a class="btn second" data-wa="Здравствуйте. У меня вопрос про курс." href="https://wa.me/77009370690" target="_blank" rel="noopener">Задать вопрос</a>
+<!-- @blk 09 Ваши деньги -->
+<section class="ns ns-money" id="refund">
+<style>
+.ns-money{background:#FFFFFF}
+.ns-money-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.ns-money-card svg{width:48px;height:48px;fill:none;stroke:#0F6B52;stroke-width:2;margin-bottom:16px}
+.ns-money-t{margin-top:8px}
+.ns-money-main{border:2px solid #0F6B52}
+@media (max-width:860px){.ns-money-list{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="ns-w ns-pad">
+    <h2 class="ns-h2">Что с деньгами, если группа детей не соберётся</h2>
+    <ul class="ns-money-list">
+      <li class="ns-card ns-money-card ns-money-main ns-rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18h22a10 10 0 010 20H18M18 10l-8 8 8 8"/></svg><h3 class="ns-h3">Меньше 4 детей</h3><p class="ns-money-t">Группу не открываем и возвращаем всю оплату.</p></li>
+      <li class="ns-card ns-money-card ns-rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h18l8 8v28H12zM30 6v8h8M18 22h14M18 29h14M18 36h8"/></svg><h3 class="ns-h3">Остальные случаи</h3><p class="ns-money-t">Действуют правила возврата центра, где Вы платите. Уточните их до оплаты.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- @blk 10 Частые вопросы -->
+<section class="ns ns-faq" id="faq">
+<style>
+.ns-faq-list{max-width:780px;margin-top:32px}
+.ns-faq-item{border-top:1px solid #DDD6C8}
+.ns-faq-item:last-child{border-bottom:1px solid #DDD6C8}
+.ns-faq-q{cursor:pointer;list-style:none;position:relative;padding:20px 40px 20px 0}
+.ns-faq-q::-webkit-details-marker{display:none}
+.ns-faq-q::after{content:"+";position:absolute;right:4px;top:16px;font:400 26px var(--f-body);color:#0F6B52}
+.ns-faq-item[open] .ns-faq-q::after{content:"−"}
+.ns-faq-h{font:600 18px/1.4 var(--f-head)}
+.ns-faq-a{padding-bottom:20px;max-width:700px}
+</style>
+  <div class="ns-w ns-pad">
+    <h2 class="ns-h2">Вопросы родителей о нейросетях для детей</h2>
+    <div class="ns-faq-list">
+      <details class="ns-faq-item" open><summary class="ns-faq-q"><h3 class="ns-faq-h">Не вредит ли нейросеть ребёнку?</h3></summary><p class="ns-faq-a">Если ребёнок думает сам, искусственный интеллект ему помогает. Именно поэтому мы учим не верить на слово и проверять.</p></details>
+      <details class="ns-faq-item"><summary class="ns-faq-q"><h3 class="ns-faq-h">Перестанет ли ребёнок списывать с нейросети?</h3></summary><p class="ns-faq-a">Навсегда обещать не можем. Мы учим проверять ответ и объяснять его своими словами, а дома эту привычку поддерживаете Вы.</p></details>
+      <details class="ns-faq-item"><summary class="ns-faq-q"><h3 class="ns-faq-h">Справится ли ребёнок, который не пробовал нейросети?</h3></summary><p class="ns-faq-a">Да, начинаем с нуля.</p></details>
+      <details class="ns-faq-item"><summary class="ns-faq-q"><h3 class="ns-faq-h">Чему ребёнок успеет научиться за 3 занятия с нейросетью?</h3></summary><p class="ns-faq-a">Профессию за это время не получить. Это первый опыт и один свой проект.</p></details>
+      <details class="ns-faq-item"><summary class="ns-faq-q"><h3 class="ns-faq-h">Нужен ли ребёнку свой аккаунт в нейросети?</h3></summary><p class="ns-faq-a">Нет. Дети работают только вместе с преподавателем, через его аккаунт.</p></details>
+      <details class="ns-faq-item"><summary class="ns-faq-q"><h3 class="ns-faq-h">Где проходят занятия для детей?</h3></summary><p class="ns-faq-a">Очно в Алматы, в детском учебном центре. Центр, адрес и время назовём до оплаты.</p></details>
     </div>
   </div>
 </section>
-</main>
 
-<footer>
-  <div class="wrap">Наша школа ИИ · Алматы · WhatsApp <a href="https://wa.me/77009370690">+7&nbsp;700&nbsp;937&nbsp;06&nbsp;90</a> · <a href="politika.html">Политика обработки персональных данных</a></div>
-</footer>
+<!-- @blk 11 Последний шаг -->
+<section class="ns ns-cta" id="start">
+<style>
+.ns-cta{background:#0F6B52;color:#FFFFFF;--soft:#FFFFFF;--btn:#FFFFFF;--btn-hover:#FFE27A;--btn-ink:#1F2421;--ghost:#FFFFFF;--ghost-ink:#0F6B52}
+.ns-cta-t{margin-top:16px}
+</style>
+  <div class="ns-w ns-pad">
+    <h2 class="ns-h2">Проверьте вместе с ребёнком, заметит ли он ошибку нейросети</h2>
+    <p class="ns-lead ns-cta-t">Оставьте телефон. Пришлём задание на 10 минут и напишем, когда откроется набор. Мест в группе не больше восьми.</p>
+    <div class="ns-row">
+      <a class="ns-btn" href="#popup:zayavka">Получить задание</a>
+      <a class="ns-ghost" href="https://wa.me/77009370690?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5.%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D1%80%D0%BE%20%D0%BA%D1%83%D1%80%D1%81." target="_blank" rel="noopener">Задать вопрос</a>
+    </div>
+  </div>
+</section>
 
-<dialog id="lead" aria-labelledby="lead-t">
-  <button class="close" type="button" aria-label="Закрыть">×</button>
-  <h2 id="lead-t">Получите задание «Поймай ошибку»</h2>
-  <p>Откроется WhatsApp с готовым сообщением. Отправьте его, и мы пришлём задание и расскажем о наборе.</p>
+<!-- @blk 12 Подвал | skvoznoy -->
+<section class="ns ns-ftr" id="footer">
+<style>
+.ns-ftr-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;padding-bottom:32px;font-size:14px;color:#55605A}
+.ns-ftr-a{color:#0F6B52;text-decoration:underline;display:inline-block;padding:4px 0}
+</style>
+  <footer class="ns-w ns-ftr-in">
+    <p>Наша школа ИИ · Алматы</p>
+    <p><a class="ns-ftr-a" href="politika.html">Политика обработки персональных данных</a></p>
+  </footer>
+</section>
+
+<!-- @end -->
+
+<!-- Окна заявки и квиза. Сайт живёт на GitHub: заявка уходит сообщением в WhatsApp -->
+<style>
+.nsm{width:min(520px,calc(100% - 32px));max-height:calc(100vh - 32px);border:1px solid #DDD6C8;border-radius:4px;background:#FAF7F0;color:#1F2421;padding:24px;font:400 17px/1.5 'Golos Text','Segoe UI',Arial,sans-serif}
+.nsm *{box-sizing:border-box}
+.nsm::backdrop{background:rgba(31,36,33,.7)}
+.nsm h2{font:800 22px/1.3 'Literata',Georgia,serif;margin:0 0 12px;padding-right:40px}
+.nsm p{margin:0 0 16px}
+.nsm label{display:block;margin:0 0 16px;font-weight:600}
+.nsm input[type=text],.nsm input[type=tel],.nsm select{display:block;width:100%;height:48px;margin-top:8px;padding:0 12px;border:1px solid #DDD6C8;border-radius:4px;background:#fff;color:#1F2421;font:400 17px 'Golos Text',Arial,sans-serif}
+.nsm .check,.nsm .opt{display:flex;gap:12px;align-items:center;font-weight:400}
+.nsm .check{align-items:flex-start;font-size:14px}
+.nsm .check input{width:20px;height:20px;margin:0;flex:none;accent-color:#0F6B52}
+.nsm .check a{color:#0F6B52}
+.nsm .opt{background:#fff;border:1px solid #DDD6C8;border-radius:4px;padding:12px 16px;margin-bottom:8px;cursor:pointer}
+.nsm .opt input{width:18px;height:18px;margin:0;accent-color:#0F6B52}
+.nsm fieldset{border:0;margin:0;padding:0}
+.nsm legend{font:600 20px/1.3 'Literata',Georgia,serif;padding:0;margin-bottom:16px}
+.nsm .row{display:flex;flex-wrap:wrap;gap:12px}
+.nsm .b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;border:2px solid #0F6B52;border-radius:6px;background:#0F6B52;color:#fff;font:600 16px 'Golos Text',Arial,sans-serif;text-decoration:none;cursor:pointer}
+.nsm .b:hover{background:#0B5441;border-color:#0B5441}
+.nsm .b.second{background:transparent;color:#0F6B52}
+.nsm .b.second:hover{background:#fff}
+.nsm .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:28px;color:#55605A;cursor:pointer}
+.nsm .small{font-size:14px;color:#55605A}
+.nsm .err{color:#A32626;font-size:14px}
+.nsm [hidden]{display:none!important}
+</style>
+
+<dialog class="nsm" id="nsm-zayavka" aria-labelledby="nsm-z-t">
+  <button class="x" type="button" aria-label="Закрыть">×</button>
+  <h2 id="nsm-z-t">Получите задание «Поймай ошибку»</h2>
+  <p>Откроется WhatsApp с готовым сообщением. Отправьте его, и мы пришлём задание и расскажем о наборе.</p>
   <form data-intro="Здравствуйте. Пришлите, пожалуйста, задание «Поймай ошибку».">
     <label>Ваше имя<input type="text" name="Имя" autocomplete="name" required></label>
-    <label>Телефон с WhatsApp<input type="tel" name="Телефон" autocomplete="tel" required></label>
+    <label>Телефон с WhatsApp<input type="tel" name="Телефон" autocomplete="tel" required></label>
     <label>Возраст ребёнка<select name="Возраст ребёнка" required><option value="">Выберите</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></label>
-    <label class="check"><input type="checkbox" required><span>Согласен на обработку персональных данных по <a href="politika.html" target="_blank">политике</a>, включая их передачу за границу через WhatsApp</span></label>
-    <button class="btn" type="submit">Получить задание</button>
+    <label class="check"><input type="checkbox" required><span>Согласен на обработку персональных данных по <a href="politika.html" target="_blank">политике</a>, включая их передачу за границу через WhatsApp</span></label>
+    <button class="b" type="submit">Получить задание</button>
   </form>
 </dialog>
 
-<dialog id="quiz" aria-labelledby="quiz-t">
-  <button class="close" type="button" aria-label="Закрыть">×</button>
-  <h2 id="quiz-t">Подойдёт ли курс Вашему ребёнку</h2>
-  <p class="small">Пять простых вопросов, чтобы мы ответили именно про Вашего ребёнка. В конце пришлём задание, где нужно найти неправду в ответе нейросети.</p>
+<dialog class="nsm" id="nsm-kviz" aria-labelledby="nsm-k-t">
+  <button class="x" type="button" aria-label="Закрыть">×</button>
+  <h2 id="nsm-k-t">Подойдёт ли курс Вашему ребёнку</h2>
+  <p class="small">Пять простых вопросов, чтобы мы ответили именно про Вашего ребёнка. В конце пришлём задание, где нужно найти неправду в ответе нейросети.</p>
   <form data-intro="Здравствуйте. Подойдёт ли курс моему ребёнку?">
-    <p class="small" id="progress" aria-live="polite"></p>
+    <p class="small" id="nsm-progress" aria-live="polite"></p>
     <fieldset class="step"><legend>Сколько лет ребёнку?</legend>
       <label class="opt"><input type="radio" name="Возраст ребёнка" value="10">10</label>
-      <label class="opt"><input type="radio" name="Возраст ребёнка" value="11–12">11–12</label>
-      <label class="opt"><input type="radio" name="Возраст ребёнка" value="13–14">13–14</label>
+      <label class="opt"><input type="radio" name="Возраст ребёнка" value="11–12">11⁠–⁠12</label>
+      <label class="opt"><input type="radio" name="Возраст ребёнка" value="13–14">13⁠–⁠14</label>
     </fieldset>
     <fieldset class="step"><legend>Что он уже пробовал?</legend>
       <label class="opt"><input type="radio" name="Уже пробовал" value="ничего">ничего</label>
       <label class="opt"><input type="radio" name="Уже пробовал" value="спрашивал нейросеть">спрашивал нейросеть</label>
       <label class="opt"><input type="radio" name="Уже пробовал" value="делал проекты">делал проекты</label>
-      <label class="opt"><input type="radio" name="Уже пробовал" value="не знаю">не знаю</label>
+      <label class="opt"><input type="radio" name="Уже пробовал" value="не знаю">не знаю</label>
     </fieldset>
     <fieldset class="step"><legend>Что Вас беспокоит?</legend>
       <label class="opt"><input type="radio" name="Беспокоит" value="списывает">списывает</label>
-      <label class="opt"><input type="radio" name="Беспокоит" value="много сидит в телефоне">много сидит в телефоне</label>
+      <label class="opt"><input type="radio" name="Беспокоит" value="много сидит в телефоне">много сидит в телефоне</label>
       <label class="opt"><input type="radio" name="Беспокоит" value="хочу полезный навык">хочу полезный навык</label>
     </fieldset>
     <fieldset class="step"><legend>Какой проект ему ближе?</legend>
       <label class="opt"><input type="radio" name="Проект" value="репетитор">репетитор</label>
       <label class="opt"><input type="radio" name="Проект" value="викторина">викторина</label>
       <label class="opt"><input type="radio" name="Проект" value="мини-книжка">мини-книжка</label>
-      <label class="opt"><input type="radio" name="Проект" value="не знаю">не знаю</label>
+      <label class="opt"><input type="radio" name="Проект" value="не знаю">не знаю</label>
     </fieldset>
     <fieldset class="step"><legend>Когда хотите начать?</legend>
       <label class="opt"><input type="radio" name="Когда начать" value="как откроется набор">как откроется набор</label>
-      <label class="opt"><input type="radio" name="Когда начать" value="в каникулы">в каникулы</label>
+      <label class="opt"><input type="radio" name="Когда начать" value="в каникулы">в каникулы</label>
       <label class="opt"><input type="radio" name="Когда начать" value="пока присматриваюсь">пока присматриваюсь</label>
     </fieldset>
     <fieldset class="step"><legend>Куда ответить</legend>
-      <p>Напишем, подходит ли курс, и пришлём задание «Поймай ошибку».</p>
+      <p>Напишем, подходит ли курс, и пришлём задание «Поймай ошибку».</p>
       <label>Ваше имя<input type="text" name="Имя" autocomplete="name" required></label>
-      <label>Телефон с WhatsApp<input type="tel" name="Телефон" autocomplete="tel" required></label>
-      <label class="check"><input type="checkbox" required><span>Согласен на обработку персональных данных по <a href="politika.html" target="_blank">политике</a>, включая их передачу за границу через WhatsApp</span></label>
+      <label>Телефон с WhatsApp<input type="tel" name="Телефон" autocomplete="tel" required></label>
+      <label class="check"><input type="checkbox" required><span>Согласен на обработку персональных данных по <a href="politika.html" target="_blank">политике</a>, включая их передачу за границу через WhatsApp</span></label>
     </fieldset>
-    <p class="error" id="pick" role="alert" hidden>Выберите один вариант.</p>
+    <p class="err" id="nsm-pick" role="alert" hidden>Выберите один вариант.</p>
     <div class="row">
-      <button class="btn second" type="button" id="back">Назад</button>
-      <button class="btn" type="button" id="next">Дальше</button>
-      <button class="btn" type="submit" id="send">Получить ответ</button>
+      <button class="b second" type="button" id="nsm-back">Назад</button>
+      <button class="b" type="button" id="nsm-next">Дальше</button>
+      <button class="b" type="submit" id="nsm-send">Получить ответ</button>
     </div>
   </form>
 </dialog>
 
-<dialog id="thanks" aria-labelledby="thanks-t">
-  <button class="close" type="button" aria-label="Закрыть">×</button>
-  <h2 id="thanks-t">Остался один шаг: отправьте сообщение в WhatsApp</h2>
-  <p>Задание можно скачать прямо сейчас, а о наборе мы напишем Вам в WhatsApp. Ребёнку распечатайте только третью страницу и пока не показывайте ответы.</p>
+<dialog class="nsm" id="nsm-thanks" aria-labelledby="nsm-t-t">
+  <button class="x" type="button" aria-label="Закрыть">×</button>
+  <h2 id="nsm-t-t">Остался один шаг: отправьте сообщение в WhatsApp</h2>
+  <p>Задание можно скачать прямо сейчас, а о наборе мы напишем Вам в WhatsApp. Ребёнку распечатайте только третью страницу и пока не показывайте ответы.</p>
   <div class="row">
-    <a class="btn" href="poymay-oshibku.pdf" download="Поймай ошибку.pdf">Скачать задание</a>
-    <a class="btn second" id="wa-link" href="https://wa.me/77009370690" target="_blank" rel="noopener">Открыть WhatsApp</a>
+    <a class="b" href="poymay-oshibku.pdf" download="Поймай ошибку.pdf">Скачать задание</a>
+    <a class="b second" id="nsm-wa" href="https://wa.me/77009370690" target="_blank" rel="noopener">Открыть WhatsApp</a>
   </div>
 </dialog>
 
@@ -318,50 +446,45 @@ legend{font:600 20px/1.3 var(--head);padding:0;margin-bottom:16px}
 (function () {
   var WA = 'https://wa.me/77009370690';
   var $ = function (id) { return document.getElementById(id); };
-
-  document.querySelectorAll('[data-wa]').forEach(function (a) {
-    a.href = WA + '?text=' + encodeURIComponent(a.dataset.wa);
-  });
-  document.querySelectorAll('[data-open]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (b.dataset.open === 'quiz') show(0);
-      $(b.dataset.open).showModal();
-    });
-  });
-  document.querySelectorAll('dialog').forEach(function (d) {
-    d.querySelector('.close').addEventListener('click', function () { d.close(); });
-    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-  });
-
-  var steps = document.querySelectorAll('.step'), cur = 0;
+  var steps = document.querySelectorAll('#nsm-kviz .step'), cur = 0;
   function show(i) {
     cur = i;
     var last = i === steps.length - 1;
     steps.forEach(function (s, n) { s.hidden = n !== i; });
-    $('progress').textContent = last ? 'Последний шаг' : 'Вопрос ' + (i + 1) + ' из ' + (steps.length - 1);
-    $('back').hidden = i === 0;
-    $('next').hidden = last;
-    $('send').hidden = !last;
-    $('pick').hidden = true;
+    $('nsm-progress').textContent = last ? 'Последний шаг' : 'Вопрос ' + (i + 1) + ' из ' + (steps.length - 1);
+    $('nsm-back').hidden = i === 0;
+    $('nsm-next').hidden = last;
+    $('nsm-send').hidden = !last;
+    $('nsm-pick').hidden = true;
   }
   function next() {
-    if (!steps[cur].querySelector('input:checked')) { $('pick').hidden = false; return; }
+    if (!steps[cur].querySelector('input:checked')) { $('nsm-pick').hidden = false; return; }
     show(cur + 1);
   }
-  $('next').addEventListener('click', next);
-  $('back').addEventListener('click', function () { show(cur - 1); });
-
-  document.querySelectorAll('form').forEach(function (f) {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#popup:"]');
+    if (!a) return;
+    e.preventDefault();
+    var id = 'nsm-' + a.getAttribute('href').slice(7);
+    if (id === 'nsm-kviz') show(0);
+    $(id).showModal();
+  });
+  document.querySelectorAll('.nsm').forEach(function (d) {
+    d.querySelector('.x').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  });
+  $('nsm-next').addEventListener('click', next);
+  $('nsm-back').addEventListener('click', function () { show(cur - 1); });
+  document.querySelectorAll('.nsm form').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      // Enter на промежуточном вопросе ведёт дальше, а не отправляет
       if (f.querySelector('.step') && cur < steps.length - 1) { next(); return; }
       var lines = [f.dataset.intro];
       new FormData(f).forEach(function (v, k) { v = String(v).trim(); if (v) lines.push(k + ': ' + v); });
       var url = WA + '?text=' + encodeURIComponent(lines.join('\n'));
-      $('wa-link').href = url;
+      $('nsm-wa').href = url;
       f.closest('dialog').close();
-      $('thanks').showModal();
+      $('nsm-thanks').showModal();
       var w = window.open(url, '_blank');
       if (w) w.opener = null;
       f.reset();
